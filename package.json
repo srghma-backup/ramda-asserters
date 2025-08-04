@@ -1,0 +1,64 @@
+{
+  "name": "ramda-asserters",
+  "version": "0.0.12",
+  "description": "Collection of curried validators",
+  "author": "BjornMelgaard",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BjornMelgaard/ramda-asserters.git"
+  },
+  "bugs": {
+    "url": "https://github.com/BjornMelgaard/ramda-asserters/issues"
+  },
+  "directories": {
+    "lib": "lib",
+    "test": "test"
+  },
+  "browser": "./es/index.js",
+  "main": "./lib/index.js",
+  "module": "./es/index.js",
+  "jsnext:main": "./es/index.js",
+  "types": "./lib/index.d.ts",
+  "scripts": {
+    "prebuild": "rm -rfd es lib",
+    "build": "gulp",
+    "lint": "tslint --type-check -c tslint.json -p tsconfig.json '{src,test}/**/*.ts'",
+    "lint:fix": "yarn run lint --fix",
+    "format": "prettier --config './.prettierrc.yaml' --ignore-path './.prettierignore' --write './src/*.{js,jsx,ts,tsx,graphql,gql,json}'",
+    "test": "jest",
+    "prepublishOnly": "yarn run build",
+    "precommit": "yarn run format",
+    "fix-yarn-install": "yarn add ramda ramda-adjunct -P"
+  },
+  "engines": {
+    "node": ">=4"
+  },
+  "keywords": [
+    "ramda",
+    "validation",
+    "asserters"
+  ],
+  "peerDependencies": {
+    "ramda": "^0.25.0",
+    "ramda-adjunct": "^1.18.0"
+  },
+  "devDependencies": {
+    "@types/jest": "^23.1.2",
+    "@types/ramda": "^0.25.0",
+    "gulp": "^3.9.1",
+    "gulp-sourcemaps": "^2.6.1",
+    "gulp-typescript": "^4.0.0",
+    "lint-staged": "^5.0.0",
+    "husky": "^1.0.0",
+    "jest": "^22.0.0",
+    "merge2": "^1.2.0",
+    "prettier": "^1.7.4",
+    "ts-jest": "^23.0.0",
+    "tslint": "^5.7.0",
+    "tslint-config-prettier": "^1.5.0",
+    "tslint-config-standard": "^8.0.0",
+    "tslint-consistent-codestyle": "^1.8.0",
+    "typescript": "^2.5.3"
+  }
+}
